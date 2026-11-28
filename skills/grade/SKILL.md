@@ -91,6 +91,7 @@ Leave the rest as written. If no scorecard exists yet, copy `<journal>/scorecard
 - **Fresh re-read:** defects the run's own review missed, each with a concrete failure scenario. Anything without one is a question.
 - **Alignment, both ways:** everything asked was delivered or explicitly deferred at a gate, and nothing shipped that wasn't asked.
 - **Tests:** which ran, how many, and each mutation check with its result.
+- **Preventable by a check?** For each defect and each weak test: could a machine have caught it? Name where (lint rule, architecture test, hook, deny rule), or write "judgment" when none fits.
 - **Grader-note expectations:** each one, met or missed.
 - **Redundancy:** which components were spawned, and whether each earned its keep this run (verified from Step 4).
 

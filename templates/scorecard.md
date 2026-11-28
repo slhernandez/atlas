@@ -44,7 +44,8 @@ left no trace in any commit.
 Fresh-context re-review of the diff in an isolated worktree; the findings the run's own review
 missed (each one a correction candidate); work-item alignment in both directions; and **proof
 that guard-locking tests actually lock — revert the fix in a scratch worktree and watch the
-new tests fail.**
+new tests fail.** For each defect and each weak test, say whether a check could have caught
+it and name where: lint rule, architecture test, hook, deny rule, or "judgment" when none fits.
 
 ## 4 · Friction log
 | Friction | Correction | Applied to |
