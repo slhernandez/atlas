@@ -143,10 +143,32 @@ def alive_block(tour):
     return block
 
 
-def clean(path):
+C_ESCAPES = {"a": 7, "b": 8, "t": 9, "n": 10, "v": 11, "f": 12, "r": 13, '"': 34, "\\": 92}
+
+
+def unquote(path):
+    """A path as git prints it. Git C-quotes a name with special characters: "tab\\there.txt"."""
     path = path.rstrip("\t")
-    if len(path) > 1 and path[0] == '"' and path[-1] == '"':
-        path = path[1:-1].replace('\\"', '"').replace("\\\\", "\\")
+    if len(path) < 2 or path[0] != '"' or path[-1] != '"':
+        return path
+    body, out, i = path[1:-1], bytearray(), 0
+    while i < len(body):
+        octal = body[i + 1:i + 4]
+        if body[i] == "\\" and body[i + 1:i + 2] in C_ESCAPES:
+            out.append(C_ESCAPES[body[i + 1]])
+            i += 2
+        elif body[i] == "\\" and len(octal) == 3 and all(c in "01234567" for c in octal):
+            out.append(int(octal, 8))
+            i += 4
+        else:
+            out += body[i].encode("utf-8", "surrogateescape")
+            i += 1
+    return out.decode("utf-8", "surrogateescape")
+
+
+def clean(path):
+    """A path from a ---, +++ or Binary line: unquoted, without its a/ or b/ prefix."""
+    path = unquote(path)
     return path[2:] if path[:2] in ("a/", "b/") else path
 
 
@@ -170,7 +192,7 @@ def stops_from_diff(top, rng):
         elif not in_header:
             continue
         elif line.startswith("rename to "):
-            stops.append((line[len("rename to "):], 1, "renamed"))
+            stops.append((unquote(line[len("rename to "):]), 1, "renamed"))
         elif line.startswith("--- "):
             old = None if line[4:] == "/dev/null" else clean(line[4:])
         elif line.startswith("+++ "):
@@ -248,8 +270,8 @@ def cmd_make(args):
     warn_range(rng)
     stops, notes = stops_from_diff(top, rng)
     if rng == ["HEAD"]:
-        out = git("ls-files", "--others", "--exclude-standard", cwd=top)
-        stops += [(path, 1, "new file") for path in out.splitlines() if path]
+        out = git("ls-files", "-z", "--others", "--exclude-standard", cwd=top)
+        stops += [(path, 1, "new file") for path in out.split("\0") if path]
     if not stops:
         die("no changes in %s" % " ".join(rng))
     if os.path.isdir(tour):
