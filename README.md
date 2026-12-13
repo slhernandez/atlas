@@ -18,6 +18,8 @@ matters. Merge is never automated.
 skills/             setup (first-run wizard) · research (rung one: scope before you build) ·
                     feature-workflow (single-session subagent mode, phases 0-7) ·
                     launch-supervisor (multi-session kickoff generator)
+rex-support/        optional skills for Rex terminal users: rex-relay (the supervisor reads
+                    role tabs itself, read-only) · review-tour (walk a diff in Vim beside Claude)
 agents/             workflow-planner · workflow-implementor (fresh-context roles) · skeptic · the
                     research team: codebase-locator · codebase-analyzer ·
                     journal-locator · journal-analyzer
@@ -112,6 +114,7 @@ The same pages, rendered: <https://slhernandez.github.io/atlas/>.
 - `docs/permissions.md` — the doorman pattern and the recommended deny rail
 - `references/explainer.md` — the explainer block, the STE-80 and plain-language registers, and where each gate's explainer appears
 - `docs/patterns/` — generated-client dependency order for multi-repo work; domain-owned content
+- `rex-support/README.md` — optional skills for Rex terminal users: the relay reader and the review tour
 
 ## Maintainers
 
