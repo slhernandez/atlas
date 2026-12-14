@@ -8,8 +8,9 @@ fresh-context verification at every handoff — and a human signature on everyth
 matters. Merge is never automated.
 
 > **Site:** <https://slhernandez.github.io/atlas/> — the quick start, how it works, and the Deck.
-> Installable now (`/atlas:setup` is the front door). Version `0.1.0`, the launch release
-> (2026-09-15). Install from the `v0.1.0` tag or from `main`; both carry the same files.
+> Installable now (`/atlas:setup` is the front door). Version `0.2.0` (2026-12-13) carries
+> everything merged since the launch release, including `/atlas:grade` and the optional Rex
+> skills. Install from `main`; the `v0.1.0` tag keeps the launch release (2026-09-15).
 
 ## Structure
 
