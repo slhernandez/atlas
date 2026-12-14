@@ -8,8 +8,9 @@ fresh-context verification at every handoff — and a human signature on everyth
 matters. Merge is never automated.
 
 > **Site:** <https://slhernandez.github.io/atlas/> — the quick start, how it works, and the Deck.
-> Installable now (`/atlas:setup` is the front door). Version `0.1.0`, the launch release
-> (2026-09-15). Install from the `v0.1.0` tag or from `main`; both carry the same files.
+> Installable now (`/atlas:setup` is the front door). Version `0.2.0` (2026-12-13) carries
+> everything merged since the launch release, including `/atlas:grade` and the optional Rex
+> skills. Install from `main`; the `v0.1.0` tag keeps the launch release (2026-09-15).
 
 ## Structure
 
@@ -18,6 +19,8 @@ matters. Merge is never automated.
 skills/             setup (first-run wizard) · research (rung one: scope before you build) ·
                     feature-workflow (single-session subagent mode, phases 0-7) ·
                     launch-supervisor (multi-session kickoff generator)
+rex-support/        optional skills for Rex terminal users: rex-relay (the supervisor reads
+                    role tabs itself, read-only) · review-tour (walk a diff in Vim beside Claude)
 agents/             workflow-planner · workflow-implementor (fresh-context roles) · skeptic · the
                     research team: codebase-locator · codebase-analyzer ·
                     journal-locator · journal-analyzer
@@ -112,6 +115,7 @@ The same pages, rendered: <https://slhernandez.github.io/atlas/>.
 - `docs/permissions.md` — the doorman pattern and the recommended deny rail
 - `references/explainer.md` — the explainer block, the STE-80 and plain-language registers, and where each gate's explainer appears
 - `docs/patterns/` — generated-client dependency order for multi-repo work; domain-owned content
+- `rex-support/README.md` — optional skills for Rex terminal users: the relay reader and the review tour
 
 ## Maintainers
 

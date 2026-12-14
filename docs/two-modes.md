@@ -53,6 +53,11 @@ supervisor-authored prompts to fresh role windows, and carry back their closing 
 plus artifact *paths* (never pasted file bodies — the supervisor reads artifacts from
 disk).
 
+If the role windows are [Rex](https://www.superlogical.com/rex/) tabs, `atlas:rex-relay`
+(`rex-support/`) lets the supervisor see each role's state and read its closing summary
+itself, so you carry only the prompts. It never types into a role's tab, and a reply it reads
+is a report, not your approval.
+
 The load-bearing additions:
 
 - **The dossier** (`<journal>/dossiers/…`) — the supervisor's durable memory, resumable
