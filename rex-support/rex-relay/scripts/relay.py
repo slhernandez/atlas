@@ -244,7 +244,7 @@ def cmd_wait(args):
     someone types in the tab (the operator's paste), and drops `working` when the
     program exits. So only a record that changed after `since` counts, and a status
     that vanishes after such a record means the turn is over."""
-    name, session_id, block, recs = resolve(args.session, args.tab)
+    # Take the time before resolve(): a turn that ends while the tab is found still counts.
     since = None
     if args.since:
         try:
@@ -253,7 +253,8 @@ def cmd_wait(args):
         except ValueError:
             die(1, "--since takes now or an ISO 8601 time such as 2026-12-13T14:30:00-06:00, "
                    "not %r" % args.since)
-    command = "python3 %s %%s %s %s" % (shlex.quote(os.path.abspath(__file__)),
+    name, session_id, block, recs = resolve(args.session, args.tab)
+    command ="python3 %s %%s %s %s" % (shlex.quote(os.path.abspath(__file__)),
                                         shlex.quote(args.session), shlex.quote(args.tab))
     deadline = time.monotonic() + args.timeout
     worked = False
